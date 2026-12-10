@@ -106,5 +106,6 @@ if len(errors) == len(sources):
 Path(sys.argv[1]).write_text(json.dumps({
     "generated": NOW.isoformat(),
     "failedSources": errors,
+    "publicSources": [name for name, *_ in sources],
     "notices": sorted(notices.values(), key=lambda notice: notice["published"] or "", reverse=True),
 }, ensure_ascii=False), encoding="utf-8")
